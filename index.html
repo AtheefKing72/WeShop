@@ -1,612 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeShop | Premium Print-on-Demand</title>
-    <!-- PayPal SDK -->
-    <script src="https://www.paypal.com/sdk/js?client-id=BAAQnnBqqFcv6UFedRqZxhuc2vSTteXDmx_8OBX0YcOj9OjhX0NIPu-ibCZ8Brk7mD7gFsOwMKRo7bddzo&currency=USD&components=buttons"></script>
-    <style>
-        :root {
-            --bg-main: #0a0c10;
-            --bg-card: rgba(22, 27, 34, 0.75);
-            --border-glass: rgba(255, 255, 255, 0.1);
-            --border-hover: #ffb703;
-            --accent-gold: #ffb703;
-            --accent-gradient: linear-gradient(135deg, #ffb703, #fb8500);
-            --text-primary: #f0f6fc;
-            --text-secondary: #8b949e;
-            --error-red: #ff7b72;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* TOP ANNOUNCEMENT BANNER */
-        .top-bar {
-            background: var(--accent-gradient);
-            color: #000000;
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-align: center;
-            padding: 9px 12px;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-        }
-
-        header {
-            background: rgba(13, 17, 23, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-glass);
-            padding: 14px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 900;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 1px;
-        }
-
-        .tagline {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        main {
-            flex: 1;
-            max-width: 1200px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 16px;
-        }
-
-        .section-title {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .product-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            border-radius: 16px;
-            padding: 16px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            display: flex;
-            flex-direction: column;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .product-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-hover);
-        }
-
-        .product-card.coming-soon {
-            opacity: 0.75;
-            border-style: dashed;
-        }
-
-        .image-container {
-            width: 100%;
-            height: 280px;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #161b22;
-            position: relative;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .main-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .placeholder-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            width: 100%;
-            color: var(--text-secondary);
-            text-align: center;
-            padding: 20px;
-        }
-
-        .placeholder-icon {
-            font-size: 2.5rem;
-            margin-bottom: 8px;
-            opacity: 0.5;
-        }
-
-        .thumbnails {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-        }
-
-        .thumb {
-            width: 50px;
-            height: 50px;
-            flex-shrink: 0;
-            border-radius: 8px;
-            object-fit: cover;
-            cursor: pointer;
-            border: 2px solid var(--border-glass);
-            opacity: 0.6;
-            transition: all 0.2s ease;
-            background: #161b22;
-        }
-
-        .thumb.active, .thumb:hover {
-            border-color: var(--accent-gold);
-            opacity: 1;
-        }
-
-        .product-info {
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .product-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .product-price {
-            font-size: 1.35rem;
-            color: var(--accent-gold);
-            font-weight: 800;
-            margin-bottom: 14px;
-        }
-
-        .selector-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-
-        select {
-            width: 100%;
-            padding: 10px;
-            background: #0d1117;
-            color: var(--text-primary);
-            border: 1px solid var(--border-glass);
-            border-radius: 8px;
-            outline: none;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-
-        .btn-buy {
-            width: 100%;
-            padding: 14px;
-            background: var(--accent-gradient);
-            color: #000;
-            font-weight: 800;
-            font-size: 0.9rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: auto;
-        }
-
-        .btn-disabled {
-            background: #21262d;
-            color: var(--text-secondary);
-            cursor: not-allowed;
-        }
-
-        /* Modal Drawer */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            display: none;
-            justify-content: center;
-            align-items: flex-end;
-            z-index: 1000;
-            padding: 0;
-        }
-
-        .modal-content {
-            background: #161b22;
-            border-top: 1px solid var(--border-glass);
-            border-radius: 20px 20px 0 0;
-            padding: 24px 20px;
-            width: 100%;
-            max-width: 500px;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
-        }
-
-        @media (min-width: 600px) {
-            .modal-overlay {
-                align-items: center;
-                padding: 20px;
-            }
-            .modal-content {
-                border: 1px solid var(--border-glass);
-                border-radius: 20px;
-                max-height: 85vh;
-            }
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 16px;
-            right: 20px;
-            color: var(--text-secondary);
-            font-size: 1.6rem;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .modal-header {
-            margin-bottom: 18px;
-            padding-right: 30px;
-        }
-
-        .modal-header h3 {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .modal-header p {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-bottom: 4px;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 10px 12px;
-            background: #0d1117;
-            border: 1px solid var(--border-glass);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-size: 0.9rem;
-            outline: none;
-        }
-
-        #paypal-button-container {
-            margin-top: 18px;
-            min-height: 140px;
-            width: 100%;
-        }
-
-        footer {
-            border-top: 1px solid var(--border-glass);
-            padding: 20px 18px;
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent-gold);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom POD Apparel</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f5f7fb; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+    .store-container { background: #ffffff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); max-width: 480px; width: 100%; overflow: hidden; border: 1px solid #eef2f6; }
+    .product-hero { width: 100%; display: block; background-color: #eaeaea; object-fit: cover; max-height: 380px; }
+    .content-box { padding: 24px; }
+    h1 { font-size: 1.5rem; margin: 0 0 8px 0; color: #1e293b; font-weight: 700; }
+    .price-tag { font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 24px; }
+    .form-section { border-top: 1px solid #f1f5f9; padding-top: 20px; }
+    h3 { font-size: 1rem; margin: 0 0 16px 0; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+    .input-row { margin-bottom: 16px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px; }
+    input { width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 1rem; box-sizing: border-box; transition: border-color 0.2s; color: #334155; }
+    input:focus { outline: none; border-color: #6366f1; }
+    #paypal-button-container { margin-top: 24px; min-height: 150px; }
+    .success-card { display: none; padding: 40px 24px; text-align: center; }
+    .success-icon { font-size: 3rem; color: #10b981; margin-bottom: 16px; }
+    .success-card h2 { margin: 0 0 10px 0; color: #0f172a; }
+    .success-card p { color: #64748b; margin: 0; font-size: 1rem; line-height: 1.5; }
+  </style>
 </head>
 <body>
 
-    <!-- REFRESHED UNIVERSAL ANNOUNCEMENT BANNER -->
-    <div class="top-bar">
-        ⚡ LIMITED DROP: PREMIUM PRODUCTS AVAILABLE // WORLDWIDE SHIPPING AVAILABLE.GRAB THE DEAL.
-    </div>
+<div class="store-container">
+  <!-- Interactive View State -->
+  <div id="checkout-view">
+    <!-- Place your downloaded Printdoors mockup photo link here -->
+    <img src="https://unsplash.com" alt="Product Mockup" class="product-hero">
+    
+    <div class="content-box">
+      <h1>Premium Custom Graphic Tee</h1>
+      <div class="price-tag">$25.00</div>
 
-    <header>
-        <div class="logo">WeShop</div>
-        <div class="tagline">Exclusive Apparel</div>
-    </header>
-
-    <main>
-        <h2 class="section-title">Featured Drops</h2>
+      <form id="shipping-form" onsubmit="return false;">
+        <!-- Insert your matching design identifier SKU code directly from Printdoors here -->
+        <input type="hidden" id="product-sku" value="PD-TEE-BLK-XL">
         
-        <div class="product-grid">
-            <!-- Active Product 1 -->
-            <div class="product-card">
-                <div class="image-container">
-                    <img id="main-product-img" class="main-image" src="Front.png" alt="Black Friday Classic Tee">
-                </div>
-                
-                <div class="thumbnails">
-                    <img class="thumb active" src="Front.png" onclick="switchImage(this, 'Front.png')" alt="Front View">
-                    <img class="thumb" src="Back.png" onclick="switchImage(this, 'Back.png')" alt="Back View">
-                    <img class="thumb" src="Person 1 Front.png" onclick="switchImage(this, 'Person 1 Front.png')" alt="Model View">
-                    <img class="thumb" src="Folded.png" onclick="switchImage(this, 'Folded.png')" alt="Folded View">
-                </div>
-
-                <div class="product-info">
-                    <h3 class="product-title">Black Friday Classic Tee</h3>
-                    <div class="product-price">$45.00</div>
-                    
-                    <div class="selector-group">
-                        <div>
-                            <select id="selected-size">
-                                <option value="S">Size: S</option>
-                                <option value="M">Size: M</option>
-                                <option value="L" selected>Size: L</option>
-                                <option value="XL">Size: XL</option>
-                                <option value="2XL">Size: 2XL</option>
-                            </select>
-                        </div>
-                        <div>
-                            <select id="selected-color">
-                                <option value="Black">Color: Black</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button class="btn-buy" onclick="initiateCheckout()">Buy Now</button>
-                </div>
-            </div>
-
-            <!-- Placeholder Product 2 -->
-            <div class="product-card coming-soon">
-                <div class="image-container">
-                    <div class="placeholder-box">
-                        <div class="placeholder-icon">🔥</div>
-                        <p style="font-weight: 600; font-size: 0.9rem;">Black Friday Drop</p>
-                        <p style="font-size: 0.75rem; opacity: 0.7; margin-top: 4px;">Updating Soon...</p>
-                    </div>
-                </div>
-                
-                <div class="product-info">
-                    <h3 class="product-title" style="color: var(--text-secondary);">Black Friday Special Edition</h3>
-                    <div class="product-price" style="color: var(--text-secondary);">$ --.--</div>
-                    
-                    <div class="selector-group">
-                        <div>
-                            <select disabled>
-                                <option>Size: --</option>
-                            </select>
-                        </div>
-                        <div>
-                            <select disabled>
-                                <option>Color: --</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button class="btn-buy btn-disabled" disabled>Updating Soon</button>
-                </div>
-            </div>
+        <div class="form-section">
+          <h3>Shipping Coordinates</h3>
+          
+          <div class="input-row">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="John Doe">
+          </div>
+          
+          <div class="input-row">
+            <label for="address">Street Address</label>
+            <input type="text" id="address" required placeholder="123 Shopping Lane, Apt 2B">
+          </div>
+          
+          <div class="input-row">
+            <label for="city">City / State</label>
+            <input type="text" id="city" required placeholder="Los Angeles, CA">
+          </div>
+          
+          <div class="input-row">
+            <label for="zip">Zip / Postal Code</label>
+            <input type="text" id="zip" required placeholder="90001">
+          </div>
+          
+          <div class="input-row">
+            <label for="country">Country Destination</label>
+            <input type="text" id="country" required placeholder="United States">
+          </div>
         </div>
-    </main>
+      </form>
 
-    <!-- Modal Drawer -->
-    <div class="modal-overlay" id="checkout-modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeCheckout()">&times;</span>
-            <div class="modal-header">
-                <h3 id="modal-title">Shipping Details</h3>
-                <p id="modal-subtitle">Fill shipping info to proceed to payment</p>
-            </div>
-            
-            <form id="shipping-form" onsubmit="return false;">
-                <div class="form-group">
-                    <label for="cust-name">Full Name *</label>
-                    <input type="text" id="cust-name" placeholder="John Doe" required>
-                </div>
-                <div class="form-group">
-                    <label for="cust-email">Email Address *</label>
-                    <input type="email" id="cust-email" placeholder="john@example.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="cust-phone">Phone Number *</label>
-                    <input type="tel" id="cust-phone" placeholder="+1 234 567 8900" required>
-                </div>
-                <div class="form-group">
-                    <label for="cust-address">Address *</label>
-                    <input type="text" id="cust-address" placeholder="123 Main St" required>
-                </div>
-                <div class="form-group">
-                    <label for="cust-city">City *</label>
-                    <input type="text" id="cust-city" placeholder="City" required>
-                </div>
-                <div class="form-group">
-                    <label for="cust-state">State / Province (Optional)</label>
-                    <input type="text" id="cust-state" placeholder="State / Province">
-                </div>
-                <div class="form-group">
-                    <label for="cust-country">Country *</label>
-                    <input type="text" id="cust-country" placeholder="Enter your country" required>
-                </div>
-            </form>
-
-            <div id="paypal-button-container"></div>
-        </div>
+      <div id="paypal-button-container"></div>
     </div>
+  </div>
 
-    <footer>
-        <div class="footer-links">
-            <a href="about.html">About Us</a> • 
-            <a href="privacy.html">Privacy Policy</a> • 
-            <a href="payment.html">Payment & Shipping</a>
-        </div>
-        <div>&copy; WeShop. Express Secure Checkout.</div>
-    </footer>
+  <!-- Order Complete Success View State -->
+  <div id="success-view" class="success-card">
+    <div class="success-icon">✓</div>
+    <h2>Payment Confirmed!</h2>
+    <p>Thank you for your purchase. Your order details have been securely logged, and fulfillment processing has begun.</p>
+  </div>
+</div>
 
-    <script>
-        const itemConfig = {
-            name: "Black Friday Classic Tee",
-            price: 45.00,
-            merchantEmail: "atheef0913@gmail.com"
-        };
+<script>
+  async function dynamicallyLoadPayPal() {
+    try {
+      const response = await fetch('/api/config');
+      const configuration = await response.json();
+      
+      const scriptElement = document.createElement('script');
+      scriptElement.src = `https://paypal.com{configuration.clientId}&currency=USD&components=buttons`;
+      scriptElement.onload = mountPayPalModule;
+      document.head.appendChild(scriptElement);
+    } catch (error) {
+      console.error("Initialization pipeline broken:", error);
+    }
+  }
 
-        function switchImage(thumbElement, imageSrc) {
-            document.getElementById('main-product-img').src = imageSrc;
-            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
-            thumbElement.classList.add('active');
+  function mountPayPalModule() {
+    paypal.Buttons({
+      style: {
+        layout: 'vertical',
+        color:  'gold',
+        shape:  'rect',
+        label:  'checkout'
+      },
+      onClick: function(data, actions) {
+        const structuralForm = document.getElementById('shipping-form');
+        if (!structuralForm.checkValidity()) {
+          alert('Please completely fill out your delivery info layout before processing payment.');
+          return actions.reject();
         }
+      },
+      createOrder: function(data, actions) {
+        return actions.order.create({
+          purchase_units: [{
+            amount: {
+              value: '25.00',
+              currency_code: 'USD'
+            },
+            payee: {
+              email_address: 'atheef0913@gmail.com'
+            },
+            description: "Printdoors Custom Product Order Fulfill Node"
+          }]
+        });
+      },
+      onApprove: function(data, actions) {
+        return actions.order.capture().then(async function(transactionDetails) {
+          const packagingPayload = {
+            buyerName: document.getElementById('name').value,
+            streetLine: document.getElementById('address').value,
+            locationCity: document.getElementById('city').value,
+            postalZip: document.getElementById('zip').value,
+            destinationCountry: document.getElementById('country').value,
+            assignedSku: document.getElementById('product-sku').value,
+            paypalReferenceId: transactionDetails.id,
+            financialGross: '25.00'
+          };
 
-        function initiateCheckout() {
-            const size = document.getElementById('selected-size').value;
-            const color = document.getElementById('selected-color').value;
-            
-            document.getElementById('modal-title').innerText = `Checkout (${size} / ${color})`;
-            document.getElementById('modal-subtitle').innerText = `${itemConfig.name} - $${itemConfig.price.toFixed(2)}`;
-            document.getElementById('checkout-modal').style.display = 'flex';
-            
-            renderPayPalButtons();
-        }
+          const runtimeServerPost = await fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(packagingPayload)
+          });
 
-        function closeCheckout() {
-            document.getElementById('checkout-modal').style.display = 'none';
-        }
+          if (runtimeServerPost.ok) {
+            document.getElementById('checkout-view').style.display = 'none';
+            document.getElementById('success-view').style.display = 'block';
+          } else {
+            alert('Payment cleared but delivery logs failed to sync. Please contact service.');
+          }
+        });
+      },
+      onError: function(err) {
+        console.error("Gateway runtime fault:", err);
+        alert('Transaction processing encountered an anomaly. Please inspect card balances.');
+      }
+    }).render('#paypal-button-container');
+  }
 
-        function validateForm() {
-            const name = document.getElementById('cust-name').value.trim();
-            const email = document.getElementById('cust-email').value.trim();
-            const phone = document.getElementById('cust-phone').value.trim();
-            const address = document.getElementById('cust-address').value.trim();
-            const city = document.getElementById('cust-city').value.trim();
-            const country = document.getElementById('cust-country').value.trim();
-            
-            return name !== '' && email !== '' && phone !== '' && address !== '' && city !== '' && country !== '';
-        }
-
-        function renderPayPalButtons() {
-            const container = document.getElementById('paypal-button-container');
-            container.innerHTML = '';
-
-            if (typeof paypal === 'undefined') {
-                container.innerHTML = '<p style="color:var(--error-red); text-align:center;">PayPal SDK failed to load.</p>';
-                return;
-            }
-
-            paypal.Buttons({
-                style: {
-                    layout: 'vertical',
-                    color:  'gold',
-                    shape:  'rect',
-                    label:  'paypal'
-                },
-                onClick: function(data, actions) {
-                    if (!validateForm()) {
-                        alert('Please fill out all required shipping and contact fields above first.');
-                        return actions.reject();
-                    }
-                    return actions.resolve();
-                },
-                createOrder: function(data, actions) {
-                    const size = document.getElementById('selected-size').value;
-                    const color = document.getElementById('selected-color').value;
-                    const custName = document.getElementById('cust-name').value.trim();
-                    const custAddress = document.getElementById('cust-address').value.trim();
-                    const custCity = document.getElementById('cust-city').value.trim();
-                    const custState = document.getElementById('cust-state').value.trim();
-                    const custCountry = document.getElementById('cust-country').value.trim();
-
-                    return actions.order.create({
-                        purchase_units: [{
-                            amount: {
-                                value: itemConfig.price.toFixed(2),
-                                currency_code: "USD"
-                            },
-                            payee: {
-                                email_address: itemConfig.merchantEmail
-                            },
-                            description: `${itemConfig.name} (${size}/${color}) - Ship to: ${custName}, ${custAddress}, ${custCity}, ${custState ? custState + ', ' : ''}${custCountry}`
-                        }],
-                        application_context: {
-                            shipping_preference: "NO_SHIPPING"
-                        }
-                    });
-                },
-                onApprove: function(data, actions) {
-                    return actions.order.capture().then(function(details) {
-                        alert(`Order Confirmed! Thank you for your purchase, ${details.payer.name.given_name}. Your payment and delivery details have been received.`);
-                        closeCheckout();
-                    });
-                }
-            }).render('#paypal-button-container');
-        }
-
-        window.onclick = function(event) {
-            const modal = document.getElementById('checkout-modal');
-            if (event.target === modal) {
-                closeCheckout();
-            }
-        };
-    </script>
+  dynamicallyLoadPayPal();
+</script>
 </body>
 </html>
