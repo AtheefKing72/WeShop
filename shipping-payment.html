@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment &amp; Shipping | WeShop</title>
+    <style>
+        :root {
+            --bg-main: #07090f;
+            --bg-card: rgba(18, 24, 38, 0.88);
+            --border-glass: rgba(255, 255, 255, 0.14);
+            --xmas-red: #ff2a5f;
+            --xmas-green: #00e676;
+            --xmas-gold: #ffd166;
+            --festive-gradient: linear-gradient(135deg, #ff2a5f 0%, #ff8c00 45%, #ffd166 100%);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 42, 95, 0.15), transparent 36%),
+                radial-gradient(circle at 88% 15%, rgba(0, 230, 118, 0.13), transparent 38%),
+                var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(9, 13, 22, 0.92);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 900;
+            background: var(--festive-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--xmas-gold);
+        }
+
+        main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 34px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            padding: 30px 26px;
+            backdrop-filter: blur(16px);
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--xmas-gold);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.18rem;
+            color: var(--xmas-green);
+            margin-bottom: 12px;
+        }
+
+        p, li {
+            color: var(--text-secondary);
+            line-height: 1.68;
+            font-size: 0.94rem;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        th {
+            color: var(--xmas-gold);
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-glass);
+            background: rgba(9, 13, 22, 0.92);
+            padding: 20px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--xmas-gold);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">WeShop ❄️ Holiday</a>
+        <nav class="nav-links">
+            <a href="index.html">Store</a>
+            <a href="about.html">About</a>
+            <a href="shipping-payment.html" class="active">Payment &amp; Shipping</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h1>Payment &amp; Shipping Information</h1>
+            <p>Everything you need to know about accepted payment methods, production timelines, and worldwide holiday delivery.</p>
+        </section>
+
+        <section class="panel">
+            <h2>💳 Accepted Payment Methods</h2>
+            <ul>
+                <li><strong>PayPal Checkout:</strong> Pay securely using your PayPal balance or linked bank account.</li>
+                <li><strong>Credit &amp; Debit Cards:</strong> Major international cards (Visa, Mastercard, American Express, Discover) are supported directly through our checkout gateway—no PayPal account required.</li>
+                <li><strong>Currency:</strong> All store prices are listed and processed in <strong>USD ($)</strong>.</li>
+                <li><strong>Instant Confirmation:</strong> Once payment is completed on <code>order.html</code>, you receive an immediate Order ID on screen and an email receipt.</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>🚚 Production &amp; Estimated Delivery Times</h2>
+            <p style="margin-bottom:10px;">
+                Every garment and gift item is custom-printed on demand. Orders typically take <strong>2–4 business days</strong> for printing and quality inspection before dispatch.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Destination Region</th>
+                        <th>Estimated Shipping Time</th>
+                        <th>Shipping Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>United States &amp; Canada</td>
+                        <td>4 – 8 Business Days</td>
+                        <td><strong style="color:var(--xmas-green);">FREE</strong></td>
+                    </tr>
+                    <tr>
+                        <td>United Kingdom &amp; Europe</td>
+                        <td>5 – 10 Business Days</td>
+                        <td><strong style="color:var(--xmas-green);">FREE</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Australia &amp; New Zealand</td>
+                        <td>7 – 12 Business Days</td>
+                        <td><strong style="color:var(--xmas-green);">FREE</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Asia &amp; Rest of World</td>
+                        <td>7 – 15 Business Days</td>
+                        <td><strong style="color:var(--xmas-green);">FREE</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="panel">
+            <h2>🔄 Damaged Items &amp; Replacements</h2>
+            <p>
+                Please double-check your size, color, and shipping address before submitting payment. If an item arrives damaged, misprinted, or defective, contact us within <strong>14 days of delivery</strong> with your Order ID and a clear photo of the item, and we will send a free replacement.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="shipping-payment.html">Payment &amp; Shipping</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <p style="margin-top:8px;">© 2026 WeShop. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
