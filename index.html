@@ -1,166 +1,941 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Custom POD Apparel</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f5f7fb; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
-    .store-container { background: #ffffff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); max-width: 480px; width: 100%; overflow: hidden; border: 1px solid #eef2f6; }
-    .product-hero { width: 100%; display: block; background-color: #eaeaea; object-fit: cover; max-height: 380px; }
-    .content-box { padding: 24px; }
-    h1 { font-size: 1.5rem; margin: 0 0 8px 0; color: #1e293b; font-weight: 700; }
-    .price-tag { font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 24px; }
-    .form-section { border-top: 1px solid #f1f5f9; padding-top: 20px; }
-    h3 { font-size: 1rem; margin: 0 0 16px 0; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
-    .input-row { margin-bottom: 16px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px; }
-    input { width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 1rem; box-sizing: border-box; transition: border-color 0.2s; color: #334155; }
-    input:focus { outline: none; border-color: #6366f1; }
-    #paypal-button-container { margin-top: 24px; min-height: 150px; }
-    .success-card { display: none; padding: 40px 24px; text-align: center; }
-    .success-icon { font-size: 3rem; color: #10b981; margin-bottom: 16px; }
-    .success-card h2 { margin: 0 0 10px 0; color: #0f172a; }
-    .success-card p { color: #64748b; margin: 0; font-size: 1rem; line-height: 1.5; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeShop | Festive Christmas Streetwear & Holiday Drops</title>
+    <style>
+        :root {
+            --bg-main: #07090f;
+            --bg-card: rgba(18, 24, 38, 0.86);
+            --border-glass: rgba(255, 255, 255, 0.14);
+            --xmas-red: #ff2a5f;
+            --xmas-green: #00e676;
+            --xmas-gold: #ffd166;
+            --xmas-cyan: #00f5d4;
+            --festive-gradient: linear-gradient(135deg, #ff2a5f 0%, #ff8c00 45%, #ffd166 100%);
+            --emerald-gradient: linear-gradient(135deg, #00e676 0%, #00b4d8 100%);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 42, 95, 0.18), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(0, 230, 118, 0.15), transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(255, 209, 102, 0.12), transparent 42%),
+                var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Announcement Banner */
+        .top-bar {
+            background: linear-gradient(90deg, #ff2a5f, #ffd166, #00e676, #ff2a5f);
+            background-size: 250% 100%;
+            animation: shimmerBar 8s linear infinite;
+            color: #06080d;
+            font-size: 0.82rem;
+            font-weight: 900;
+            text-align: center;
+            padding: 9px 14px;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        @keyframes shimmerBar {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 250% 50%; }
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 13, 22, 0.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 900;
+            background: var(--festive-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cart-trigger {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            color: var(--text-primary);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cart-trigger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+        }
+
+        .cart-badge {
+            background: var(--xmas-red);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1240px;
+            margin: 28px auto 12px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0, 230, 118, 0.14);
+            border: 1px solid rgba(0, 230, 118, 0.4);
+            color: var(--xmas-green);
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 20%, #ffd166 55%, #ff2a5f 95%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 auto 18px;
+            font-size: 0.98rem;
+        }
+
+        /* Filter Pills */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border-glass);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--festive-gradient);
+            color: #07090f;
+            border-color: transparent;
+        }
+
+        /* Product Grid */
+        .container {
+            max-width: 1240px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 16px;
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 209, 102, 0.55);
+            box-shadow: 0 14px 34px rgba(255, 42, 95, 0.18);
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 26px;
+            left: 26px;
+            z-index: 2;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #06080d;
+            background: var(--emerald-gradient);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        .ribbon.hot {
+            background: var(--festive-gradient);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 265px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #101624;
+            margin-bottom: 12px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .product-card:hover .main-image {
+            transform: scale(1.04);
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 9px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid var(--border-glass);
+            opacity: 0.65;
+            transition: 0.2s;
+        }
+
+        .thumb.active,
+        .thumb:hover {
+            border-color: var(--xmas-gold);
+            opacity: 1;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .product-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .product-price {
+            font-size: 1.38rem;
+            font-weight: 900;
+            color: var(--xmas-gold);
+        }
+
+        .compare-price {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .selector-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        select {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: #0d121d;
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: var(--xmas-gold);
+        }
+
+        .card-actions {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 10px;
+        }
+
+        .btn-cart {
+            padding: 11px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 230, 118, 0.55);
+            background: rgba(0, 230, 118, 0.14);
+            color: var(--xmas-green);
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-cart:hover {
+            background: var(--emerald-gradient);
+            color: #06080d;
+            border-color: transparent;
+        }
+
+        .btn-buy {
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: none;
+            background: var(--festive-gradient);
+            color: #06080d;
+            font-weight: 900;
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-buy:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 0 18px rgba(255, 42, 95, 0.4);
+        }
+
+        /* Slide-Over Cart Drawer */
+        .cart-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
+            z-index: 90;
+            display: none;
+        }
+
+        .cart-backdrop.open {
+            display: block;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: #0d121e;
+            border-left: 1px solid var(--border-glass);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.28s ease;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 1.15rem;
+            color: var(--xmas-gold);
+        }
+
+        .close-cart {
+            background: transparent;
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 62px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .cart-item img {
+            width: 62px;
+            height: 62px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .cart-item-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .cart-item-meta {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #07090f;
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            padding: 2px 8px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: var(--xmas-gold);
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .cart-footer {
+            padding: 18px 20px;
+            border-top: 1px solid var(--border-glass);
+            background: #090d16;
+        }
+
+        .subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: #101827;
+            border: 1px solid var(--xmas-green);
+            color: var(--text-primary);
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            z-index: 120;
+            transition: transform 0.25s ease;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
 </head>
 <body>
 
-<div class="store-container">
-  <!-- Interactive View State -->
-  <div id="checkout-view">
-    <!-- Place your downloaded Printdoors mockup photo link here -->
-    <img src="https://unsplash.com" alt="Product Mockup" class="product-hero">
-    
-    <div class="content-box">
-      <h1>Premium Custom Graphic Tee</h1>
-      <div class="price-tag">$25.00</div>
-
-      <form id="shipping-form" onsubmit="return false;">
-        <!-- Insert your matching design identifier SKU code directly from Printdoors here -->
-        <input type="hidden" id="product-sku" value="PD-TEE-BLK-XL">
-        
-        <div class="form-section">
-          <h3>Shipping Coordinates</h3>
-          
-          <div class="input-row">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" required placeholder="John Doe">
-          </div>
-          
-          <div class="input-row">
-            <label for="address">Street Address</label>
-            <input type="text" id="address" required placeholder="123 Shopping Lane, Apt 2B">
-          </div>
-          
-          <div class="input-row">
-            <label for="city">City / State</label>
-            <input type="text" id="city" required placeholder="Los Angeles, CA">
-          </div>
-          
-          <div class="input-row">
-            <label for="zip">Zip / Postal Code</label>
-            <input type="text" id="zip" required placeholder="90001">
-          </div>
-          
-          <div class="input-row">
-            <label for="country">Country Destination</label>
-            <input type="text" id="country" required placeholder="United States">
-          </div>
-        </div>
-      </form>
-
-      <div id="paypal-button-container"></div>
+    <div class="top-bar">
+        🎄 Holiday Drop Live — Free Worldwide Shipping on All Christmas Apparel &amp; Gifts 🎁
     </div>
-  </div>
 
-  <!-- Order Complete Success View State -->
-  <div id="success-view" class="success-card">
-    <div class="success-icon">✓</div>
-    <h2>Payment Confirmed!</h2>
-    <p>Thank you for your purchase. Your order details have been securely logged, and fulfillment processing has begun.</p>
-  </div>
-</div>
+    <header>
+        <div class="logo">WeShop ❄️ Holiday</div>
+        <div class="nav-actions">
+            <button type="button" class="cart-trigger" onclick="toggleCart(true)">
+                🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
 
-<script>
-  async function dynamicallyLoadPayPal() {
-    try {
-      const response = await fetch('/api/config');
-      const configuration = await response.json();
-      
-      const scriptElement = document.createElement('script');
-      scriptElement.src = `https://paypal.com{configuration.clientId}&currency=USD&components=buttons`;
-      scriptElement.onload = mountPayPalModule;
-      document.head.appendChild(scriptElement);
-    } catch (error) {
-      console.error("Initialization pipeline broken:", error);
-    }
-  }
+    <section class="hero">
+        <div class="hero-pill">✨ Limited 2026 Winter &amp; Christmas Edition</div>
+        <h1>Colorful Holiday Streetwear &amp; Festive Drops</h1>
+        <p>Bold neon-winter hoodies, cozy fleece crewnecks, embroidered beanies, and holiday gift bundles ready to ship worldwide.</p>
 
-  function mountPayPalModule() {
-    paypal.Buttons({
-      style: {
-        layout: 'vertical',
-        color:  'gold',
-        shape:  'rect',
-        label:  'checkout'
-      },
-      onClick: function(data, actions) {
-        const structuralForm = document.getElementById('shipping-form');
-        if (!structuralForm.checkValidity()) {
-          alert('Please completely fill out your delivery info layout before processing payment.');
-          return actions.reject();
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" onclick="filterProducts('all', this)">All Holiday Drops</button>
+            <button type="button" class="filter-btn" onclick="filterProducts('hoodies', this)">Hoodies &amp; Sweaters</button>
+            <button type="button" class="filter-btn" onclick="filterProducts('tees', this)">Graphic Tees</button>
+            <button type="button" class="filter-btn" onclick="filterProducts('gifts', this)">Accessories &amp; Gifts</button>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="product-grid" id="product-grid">
+
+            <!-- Product 1 -->
+            <div class="product-card" data-category="hoodies">
+                <span class="ribbon hot">🔥 Bestseller</span>
+                <div class="image-container">
+                    <img id="main-img-1" class="main-image" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" alt="Neon North Pole Heavyweight Hoodie">
+                </div>
+                <div class="thumbnails">
+                    <img class="thumb active" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-1')" alt="Front">
+                    <img class="thumb" src="https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-1')" alt="Detail">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Neon North Pole Heavyweight Hoodie</h3>
+                    <p class="product-sub">460 GSM brushed fleece • Puff-print holiday crest</p>
+                    <div class="price-row">
+                        <span class="product-price">$54.00</span>
+                        <span class="compare-price">$72.00</span>
+                    </div>
+                    <div class="selector-group">
+                        <select id="size-1">
+                            <option value="S">Size: S</option>
+                            <option value="M">Size: M</option>
+                            <option value="L" selected>Size: L</option>
+                            <option value="XL">Size: XL</option>
+                            <option value="2XL">Size: 2XL</option>
+                        </select>
+                        <select id="color-1">
+                            <option value="Candy Apple Red">Color: Candy Apple Red</option>
+                            <option value="Evergreen Pine">Color: Evergreen Pine</option>
+                            <option value="Midnight Snow">Color: Midnight Snow</option>
+                        </select>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-cart" onclick="addToCart('Neon North Pole Heavyweight Hoodie', 54.00, 'size-1', 'color-1', 'main-img-1')">+ Cart</button>
+                        <button type="button" class="btn-buy" onclick="initiateCheckout('Neon North Pole Heavyweight Hoodie', 54.00, 'size-1', 'color-1', 'main-img-1')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" data-category="hoodies">
+                <span class="ribbon">🎄 Festive Drop</span>
+                <div class="image-container">
+                    <img id="main-img-2" class="main-image" src="https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=800&q=80" alt="Cyber Santa Retro Knit Crewneck">
+                </div>
+                <div class="thumbnails">
+                    <img class="thumb active" src="https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-2')" alt="Front">
+                    <img class="thumb" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-2')" alt="Styled">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Cyber Santa Retro Knit Crewneck</h3>
+                    <p class="product-sub">Jacquard-woven multicolor holiday pattern</p>
+                    <div class="price-row">
+                        <span class="product-price">$48.00</span>
+                        <span class="compare-price">$65.00</span>
+                    </div>
+                    <div class="selector-group">
+                        <select id="size-2">
+                            <option value="S">Size: S</option>
+                            <option value="M">Size: M</option>
+                            <option value="L" selected>Size: L</option>
+                            <option value="XL">Size: XL</option>
+                        </select>
+                        <select id="color-2">
+                            <option value="Crimson & Gold">Color: Crimson &amp; Gold</option>
+                            <option value="Electric Emerald">Color: Electric Emerald</option>
+                            <option value="Frost White">Color: Frost White</option>
+                        </select>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-cart" onclick="addToCart('Cyber Santa Retro Knit Crewneck', 48.00, 'size-2', 'color-2', 'main-img-2')">+ Cart</button>
+                        <button type="button" class="btn-buy" onclick="initiateCheckout('Cyber Santa Retro Knit Crewneck', 48.00, 'size-2', 'color-2', 'main-img-2')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" data-category="tees">
+                <span class="ribbon hot">✨ New 2026</span>
+                <div class="image-container">
+                    <img id="main-img-3" class="main-image" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Aurora Reindeer Oversized Graphic Tee">
+                </div>
+                <div class="thumbnails">
+                    <img class="thumb active" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-3')" alt="Front">
+                    <img class="thumb" src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-3')" alt="Black Variant">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Aurora Reindeer Oversized Tee</h3>
+                    <p class="product-sub">280 GSM combed cotton • Northern Lights print</p>
+                    <div class="price-row">
+                        <span class="product-price">$32.00</span>
+                        <span class="compare-price">$42.00</span>
+                    </div>
+                    <div class="selector-group">
+                        <select id="size-3">
+                            <option value="S">Size: S</option>
+                            <option value="M">Size: M</option>
+                            <option value="L" selected>Size: L</option>
+                            <option value="XL">Size: XL</option>
+                            <option value="2XL">Size: 2XL</option>
+                        </select>
+                        <select id="color-3">
+                            <option value="Snowflake White">Color: Snowflake White</option>
+                            <option value="Jet Black">Color: Jet Black</option>
+                            <option value="Holly Berry">Color: Holly Berry</option>
+                        </select>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-cart" onclick="addToCart('Aurora Reindeer Oversized Tee', 32.00, 'size-3', 'color-3', 'main-img-3')">+ Cart</button>
+                        <button type="button" class="btn-buy" onclick="initiateCheckout('Aurora Reindeer Oversized Tee', 32.00, 'size-3', 'color-3', 'main-img-3')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card" data-category="gifts">
+                <span class="ribbon">🎁 Gift Pick</span>
+                <div class="image-container">
+                    <img id="main-img-4" class="main-image" src="https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=800&q=80" alt="Candy Cane Pom Knit Beanie">
+                </div>
+                <div class="thumbnails">
+                    <img class="thumb active" src="https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-4')" alt="Beanie">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Candy Cane Embroidered Knit Beanie</h3>
+                    <p class="product-sub">Double-layer thermal rib knit • Satin-lined</p>
+                    <div class="price-row">
+                        <span class="product-price">$22.00</span>
+                        <span class="compare-price">$30.00</span>
+                    </div>
+                    <div class="selector-group">
+                        <select id="size-4">
+                            <option value="One Size" selected>Size: One Size</option>
+                        </select>
+                        <select id="color-4">
+                            <option value="Candy Stripe Red">Color: Candy Stripe Red</option>
+                            <option value="Mistletoe Mint">Color: Mistletoe Mint</option>
+                            <option value="Starlight Gold">Color: Starlight Gold</option>
+                        </select>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-cart" onclick="addToCart('Candy Cane Embroidered Knit Beanie', 22.00, 'size-4', 'color-4', 'main-img-4')">+ Cart</button>
+                        <button type="button" class="btn-buy" onclick="initiateCheckout('Candy Cane Embroidered Knit Beanie', 22.00, 'size-4', 'color-4', 'main-img-4')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card" data-category="gifts">
+                <span class="ribbon hot">☕ Cozy Mug</span>
+                <div class="image-container">
+                    <img id="main-img-5" class="main-image" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80" alt="Starlight Cocoa Ceramic Mug Set">
+                </div>
+                <div class="thumbnails">
+                    <img class="thumb active" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-5')" alt="Mug">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Starlight Hot Cocoa 15oz Ceramic Mug</h3>
+                    <p class="product-sub">Glossy metallic gold rim • Gift-boxed</p>
+                    <div class="price-row">
+                        <span class="product-price">$19.00</span>
+                        <span class="compare-price">$26.00</span>
+                    </div>
+                    <div class="selector-group">
+                        <select id="size-5">
+                            <option value="15 oz" selected>Size: 15 oz</option>
+                            <option value="20 oz">Size: 20 oz</option>
+                        </select>
+                        <select id="color-5">
+                            <option value="Ruby & Gold">Color: Ruby &amp; Gold</option>
+                            <option value="Winter Pine">Color: Winter Pine</option>
+                        </select>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-cart" onclick="addToCart('Starlight Hot Cocoa 15oz Ceramic Mug', 19.00, 'size-5', 'color-5', 'main-img-5')">+ Cart</button>
+                        <button type="button" class="btn-buy" onclick="initiateCheckout('Starlight Hot Cocoa 15oz Ceramic Mug', 19.00, 'size-5', 'color-5', 'main-img-5')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card" data-category="gifts">
+                <span class="ribbon">🎒 Holiday Tote</span>
+                <div class="image-container">
+                    <img id="main-img-6" class="main-image" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80" alt="Gingerbread Market Heavy Canvas Tote">
+                </div>
+                <div class="thumbnails">
+                    <img class="thumb active" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80" onclick="switchImage(this, this.src, 'main-img-6')" alt="Tote">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Gingerbread Market Heavy Canvas Tote</h3>
+                    <p class="product-sub">16oz organic cotton • Inner zip pocket</p>
+                    <div class="price-row">
+                        <span class="product-price">$24.00</span>
+                        <span class="compare-price">$34.00</span>
+                    </div>
+                    <div class="selector-group">
+                        <select id="size-6">
+                            <option value="Standard" selected>Size: Standard</option>
+                        </select>
+                        <select id="color-6">
+                            <option value="Warm Gingerbread">Color: Warm Gingerbread</option>
+                            <option value="Cranberry Red">Color: Cranberry Red</option>
+                        </select>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-cart" onclick="addToCart('Gingerbread Market Heavy Canvas Tote', 24.00, 'size-6', 'color-6', 'main-img-6')">+ Cart</button>
+                        <button type="button" class="btn-buy" onclick="initiateCheckout('Gingerbread Market Heavy Canvas Tote', 24.00, 'size-6', 'color-6', 'main-img-6')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW_PRODUCTS_HERE -->
+
+        </div>
+    </main>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div class="cart-backdrop" id="cart-backdrop" onclick="toggleCart(false)"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>🛒 Your Holiday Cart</h2>
+            <button type="button" class="close-cart" onclick="toggleCart(false)">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="subtotal-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" style="color:var(--xmas-gold);">$0.00</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--xmas-green); margin-bottom:12px;">✓ Free Holiday Shipping Included</p>
+            <button type="button" class="btn-buy" style="width:100%; padding:14px;" onclick="checkoutCart()">
+                Proceed to Shipping &amp; Payment →
+            </button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast">Added to cart!</div>
+
+    <script>
+        const CART_KEY = "weshop_cart_v1";
+        const CHECKOUT_KEY = "weshop_checkout_payload";
+
+        function switchImage(thumbEl, newSrc, targetImgId) {
+            const target = document.getElementById(targetImgId);
+            if (target) target.src = newSrc;
+            const parent = thumbEl.parentElement;
+            if (parent) {
+                parent.querySelectorAll(".thumb").forEach(t => t.classList.remove("active"));
+            }
+            thumbEl.classList.add("active");
         }
-      },
-      createOrder: function(data, actions) {
-        return actions.order.create({
-          purchase_units: [{
-            amount: {
-              value: '25.00',
-              currency_code: 'USD'
-            },
-            payee: {
-              email_address: 'atheef0913@gmail.com'
-            },
-            description: "Printdoors Custom Product Order Fulfill Node"
-          }]
-        });
-      },
-      onApprove: function(data, actions) {
-        return actions.order.capture().then(async function(transactionDetails) {
-          const packagingPayload = {
-            buyerName: document.getElementById('name').value,
-            streetLine: document.getElementById('address').value,
-            locationCity: document.getElementById('city').value,
-            postalZip: document.getElementById('zip').value,
-            destinationCountry: document.getElementById('country').value,
-            assignedSku: document.getElementById('product-sku').value,
-            paypalReferenceId: transactionDetails.id,
-            financialGross: '25.00'
-          };
 
-          const runtimeServerPost = await fetch('/api/orders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(packagingPayload)
-          });
+        function filterProducts(category, btnEl) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            document.querySelectorAll(".product-card").forEach(card => {
+                const cat = card.getAttribute("data-category") || "all";
+                card.style.display = (category === "all" || cat === category) ? "flex" : "none";
+            });
+        }
 
-          if (runtimeServerPost.ok) {
-            document.getElementById('checkout-view').style.display = 'none';
-            document.getElementById('success-view').style.display = 'block';
-          } else {
-            alert('Payment cleared but delivery logs failed to sync. Please contact service.');
-          }
-        });
-      },
-      onError: function(err) {
-        console.error("Gateway runtime fault:", err);
-        alert('Transaction processing encountered an anomaly. Please inspect card balances.');
-      }
-    }).render('#paypal-button-container');
-  }
+        function getCart() {
+            try {
+                return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
 
-  dynamicallyLoadPayPal();
-</script>
+        function saveCart(cart) {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            renderCart();
+        }
+
+        function showToast(text) {
+            const t = document.getElementById("toast");
+            t.textContent = text;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2200);
+        }
+
+        function toggleCart(open) {
+            document.getElementById("cart-drawer").classList.toggle("open", open);
+            document.getElementById("cart-backdrop").classList.toggle("open", open);
+        }
+
+        function addToCart(title, price, sizeId, colorId, imgId) {
+            const size = document.getElementById(sizeId)?.value || "L";
+            const color = document.getElementById(colorId)?.value || "Default";
+            const image = document.getElementById(imgId)?.src || "";
+
+            const cart = getCart();
+            const existing = cart.find(item => item.title === title && item.size === size && item.color === color);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ title, price: Number(price), size, color, image, qty: 1 });
+            }
+            saveCart(cart);
+            showToast(`🎁 Added "${title}" to cart!`);
+        }
+
+        function updateCartQty(index, delta) {
+            const cart = getCart();
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart(cart);
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById("cart-items");
+            const countEl = document.getElementById("cart-count");
+            const subEl = document.getElementById("cart-subtotal");
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            countEl.textContent = totalQty;
+            subEl.textContent = `$${subtotal.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="color:var(--text-secondary); text-align:center; margin-top:40px;">Your holiday cart is empty. Add a festive drop to get started!</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.title}">
+                    <div>
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-meta">${item.size} • ${item.color}</div>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" onclick="updateCartQty(${idx}, -1)">−</button>
+                            <span style="font-size:0.82rem; font-weight:700;">${item.qty}</span>
+                            <button type="button" class="qty-btn" onclick="updateCartQty(${idx}, 1)">+</button>
+                        </div>
+                    </div>
+                    <div style="font-weight:800; color:var(--xmas-gold);">$${(item.price * item.qty).toFixed(2)}</div>
+                </div>
+            `).join("");
+        }
+
+        // Direct Buy Now -> loads order.html with selected item
+        function initiateCheckout(title, price, sizeId, colorId, imgId) {
+            const size = document.getElementById(sizeId)?.value || "L";
+            const color = document.getElementById(colorId)?.value || "Default";
+            const image = imgId ? (document.getElementById(imgId)?.src || "") : "";
+
+            const payload = {
+                mode: "single",
+                items: [{ title, price: Number(price), size, color, image, qty: 1 }]
+            };
+            localStorage.setItem(CHECKOUT_KEY, JSON.stringify(payload));
+
+            const params = new URLSearchParams({
+                product: title,
+                price: Number(price).toFixed(2),
+                size,
+                color
+            });
+            window.location.href = `order.html?${params.toString()}`;
+        }
+
+        // Checkout entire Cart -> loads order.html with all cart items
+        function checkoutCart() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                showToast("Your cart is empty!");
+                return;
+            }
+            const payload = {
+                mode: "cart",
+                items: cart
+            };
+            localStorage.setItem(CHECKOUT_KEY, JSON.stringify(payload));
+            window.location.href = "order.html?mode=cart";
+        }
+
+        renderCart();
+    </script>
 </body>
 </html>

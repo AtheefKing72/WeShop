@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeShop Checkout | Shipping &amp; Holiday Order</title>
+    <script src="https://www.paypal.com/sdk/js?client-id=BAAQnnBqqFcv6UFedRqZxhuc2vSTteXDmx_8OBX0YcOj9OjhX0NIPu-ibCZ8Brk7mD7gFsOwMKRo7bddzo&currency=USD"></script>
+    <style>
+        :root {
+            --bg-main: #07090f;
+            --bg-card: rgba(18, 24, 38, 0.9);
+            --border-glass: rgba(255, 255, 255, 0.14);
+            --xmas-red: #ff2a5f;
+            --xmas-green: #00e676;
+            --xmas-gold: #ffd166;
+            --festive-gradient: linear-gradient(135deg, #ff2a5f 0%, #ff8c00 45%, #ffd166 100%);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255, 42, 95, 0.16), transparent 36%),
+                radial-gradient(circle at 85% 20%, rgba(0, 230, 118, 0.14), transparent 38%),
+                var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(9, 13, 22, 0.92);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 900;
+            background: var(--festive-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--xmas-gold);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 1080px;
+            margin: 28px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 860px) {
+            main {
+                grid-template-columns: 1.2fr 0.85fr;
+                align-items: start;
+            }
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 22px;
+            backdrop-filter: blur(16px);
+        }
+
+        .panel h2 {
+            font-size: 1.15rem;
+            color: var(--xmas-gold);
+            margin-bottom: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: #0b101b;
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--xmas-gold);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .summary-item img {
+            width: 54px;
+            height: 54px;
+            border-radius: 9px;
+            object-fit: cover;
+            background: #101624;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin: 16px 0;
+            color: var(--xmas-gold);
+        }
+
+        .error-banner {
+            display: none;
+            background: rgba(255, 42, 95, 0.16);
+            border: 1px solid var(--xmas-red);
+            color: #ff9eb5;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            margin-bottom: 14px;
+        }
+
+        .success-box {
+            display: none;
+            background: rgba(0, 230, 118, 0.14);
+            border: 1px solid var(--xmas-green);
+            padding: 18px;
+            border-radius: 14px;
+            margin-top: 14px;
+            line-height: 1.55;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">WeShop ❄️ Checkout</a>
+        <a href="index.html" class="back-link">← Back to Holiday Store</a>
+    </header>
+
+    <main>
+        <!-- Shipping Form -->
+        <div class="panel">
+            <h2>1. Shipping Details</h2>
+            <div class="error-banner" id="ship-error">Please fill in your Full Name, Email, Street Address, City, Postal Code, and Country before paying.</div>
+
+            <form id="shipping-form" onsubmit="return false;">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="cust-name">Full Name *</label>
+                        <input type="text" id="cust-name" placeholder="Alex Rivera" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-email">Email Address (for Tracking) *</label>
+                        <input type="email" id="cust-email" placeholder="alex@example.com" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="cust-address">Street Address &amp; Apt/Suite *</label>
+                        <input type="text" id="cust-address" placeholder="742 Evergreen Terrace, Apt 4B" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-city">City *</label>
+                        <input type="text" id="cust-city" placeholder="New York" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-state">State / Province</label>
+                        <input type="text" id="cust-state" placeholder="NY">
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-zip">Postal / ZIP Code *</label>
+                        <input type="text" id="cust-zip" placeholder="10001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-country">Country *</label>
+                        <input type="text" id="cust-country" placeholder="United States" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="cust-notes">Gift Note / Delivery Instructions (Optional)</label>
+                        <textarea id="cust-notes" rows="2" placeholder="Merry Christmas! Leave at front porch."></textarea>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Order Summary & PayPal Payment -->
+        <div class="panel">
+            <h2>2. Order Summary &amp; Payment</h2>
+            <div id="order-items-list"></div>
+
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--xmas-green); margin-top:12px;">
+                <span>Holiday Express Shipping</span>
+                <span>FREE</span>
+            </div>
+
+            <div class="total-line">
+                <span>Total (USD)</span>
+                <span id="order-total">$0.00</span>
+            </div>
+
+            <div id="paypal-button-container"></div>
+
+            <div class="success-box" id="order-success"></div>
+        </div>
+    </main>
+
+    <script>
+        const CHECKOUT_KEY = "weshop_checkout_payload";
+        const CART_KEY = "weshop_cart_v1";
+        const MERCHANT_EMAIL = "atheef0913@gmail.com";
+
+        function loadOrderItems() {
+            const params = new URLSearchParams(window.location.search);
+            const singleTitle = params.get("product");
+
+            if (singleTitle) {
+                return [{
+                    title: singleTitle,
+                    price: parseFloat(params.get("price")) || 49.00,
+                    size: params.get("size") || "L",
+                    color: params.get("color") || "Black",
+                    qty: 1,
+                    image: ""
+                }];
+            }
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(CHECKOUT_KEY));
+                if (saved && Array.isArray(saved.items) && saved.items.length > 0) {
+                    return saved.items;
+                }
+            } catch {}
+
+            return [{
+                title: "Neon North Pole Heavyweight Hoodie",
+                price: 54.00,
+                size: "L",
+                color: "Candy Apple Red",
+                qty: 1,
+                image: ""
+            }];
+        }
+
+        const orderItems = loadOrderItems();
+        const grandTotal = orderItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        function renderOrderSummary() {
+            const listEl = document.getElementById("order-items-list");
+            listEl.innerHTML = orderItems.map(item => `
+                <div class="summary-item">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        ${item.image ? `<img src="${item.image}" alt="${item.title}">` : ""}
+                        <div>
+                            <div style="font-weight:800; font-size:0.92rem;">${item.title} × ${item.qty}</div>
+                            <div style="font-size:0.78rem; color:var(--text-secondary);">${item.size} • ${item.color}</div>
+                        </div>
+                    </div>
+                    <div style="font-weight:800;">$${(item.price * item.qty).toFixed(2)}</div>
+                </div>
+            `).join("");
+
+            document.getElementById("order-total").textContent = `$${grandTotal.toFixed(2)}`;
+        }
+
+        function getShippingData() {
+            return {
+                name: document.getElementById("cust-name").value.trim(),
+                email: document.getElementById("cust-email").value.trim(),
+                address: document.getElementById("cust-address").value.trim(),
+                city: document.getElementById("cust-city").value.trim(),
+                state: document.getElementById("cust-state").value.trim(),
+                zip: document.getElementById("cust-zip").value.trim(),
+                country: document.getElementById("cust-country").value.trim(),
+                notes: document.getElementById("cust-notes").value.trim()
+            };
+        }
+
+        function isShippingValid(s) {
+            return Boolean(s.name && s.email && s.address && s.city && s.zip && s.country);
+        }
+
+        renderOrderSummary();
+
+        if (window.paypal) {
+            paypal.Buttons({
+                style: {
+                    layout: "vertical",
+                    color: "gold",
+                    shape: "pill",
+                    label: "pay"
+                },
+                onClick: function(data, actions) {
+                    const ship = getShippingData();
+                    const errEl = document.getElementById("ship-error");
+                    if (!isShippingValid(ship)) {
+                        errEl.style.display = "block";
+                        return actions.reject();
+                    }
+                    errEl.style.display = "none";
+                    return actions.resolve();
+                },
+                createOrder: function(data, actions) {
+                    const summaryDesc = orderItems
+                        .map(i => `${i.title} (${i.size}/${i.color}) x${i.qty}`)
+                        .join(", ")
+                        .slice(0, 120);
+
+                    return actions.order.create({
+                        purchase_units: [{
+                            description: summaryDesc,
+                            payee: { email_address: MERCHANT_EMAIL },
+                            amount: {
+                                currency_code: "USD",
+                                value: grandTotal.toFixed(2)
+                            }
+                        }]
+                    });
+                },
+                onApprove: function(data, actions) {
+                    return actions.order.capture().then(function(details) {
+                        const ship = getShippingData();
+                        localStorage.removeItem(CART_KEY);
+
+                        const successEl = document.getElementById("order-success");
+                        successEl.style.display = "block";
+                        successEl.innerHTML = `
+                            <strong style="color:var(--xmas-green); font-size:1.05rem;">🎄 Payment Confirmed! Thank you, ${ship.name}!</strong><br>
+                            Order ID: <code>${details.id}</code><br>
+                            Shipping to: ${ship.address}, ${ship.city} ${ship.zip}, ${ship.country}<br>
+                            Receipt &amp; tracking updates will be sent to <strong>${ship.email}</strong>.
+                        `;
+                    });
+                }
+            }).render("#paypal-button-container");
+        }
+    </script>
+</body>
+</html>
