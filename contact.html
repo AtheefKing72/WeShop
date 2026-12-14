@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | WeShop</title>
+    <style>
+        :root {
+            --bg-main: #07090f;
+            --bg-card: rgba(18, 24, 38, 0.88);
+            --border-glass: rgba(255, 255, 255, 0.14);
+            --xmas-red: #ff2a5f;
+            --xmas-green: #00e676;
+            --xmas-gold: #ffd166;
+            --festive-gradient: linear-gradient(135deg, #ff2a5f 0%, #ff8c00 45%, #ffd166 100%);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 42, 95, 0.15), transparent 36%),
+                radial-gradient(circle at 88% 15%, rgba(0, 230, 118, 0.13), transparent 38%),
+                var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(9, 13, 22, 0.92);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 900;
+            background: var(--festive-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--xmas-gold);
+        }
+
+        main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 34px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        @media (min-width: 820px) {
+            main {
+                grid-template-columns: 0.9fr 1.1fr;
+                align-items: start;
+            }
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            padding: 28px 24px;
+            backdrop-filter: blur(16px);
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: var(--xmas-gold);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            color: var(--xmas-green);
+            margin-bottom: 14px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.65;
+            font-size: 0.94rem;
+            margin-bottom: 14px;
+        }
+
+        .email-box {
+            background: #0b101b;
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .email-link {
+            color: var(--xmas-gold);
+            font-weight: 800;
+            font-size: 0.96rem;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .btn-copy {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 230, 118, 0.5);
+            background: rgba(0, 230, 118, 0.14);
+            color: var(--xmas-green);
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: #0b101b;
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--xmas-gold);
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            border: none;
+            background: var(--festive-gradient);
+            color: #06080d;
+            font-weight: 900;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-glass);
+            background: rgba(9, 13, 22, 0.92);
+            padding: 20px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--xmas-gold);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">WeShop ❄️ Holiday</a>
+        <nav class="nav-links">
+            <a href="index.html">Store</a>
+            <a href="about.html">About</a>
+            <a href="shipping-payment.html">Payment &amp; Shipping</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Direct Contact Info -->
+        <section class="panel">
+            <h1>Contact Us</h1>
+            <p>Have a question about sizing, holiday shipping, or an existing order? Reach out directly and we will respond within 24 hours.</p>
+
+            <div class="email-box">
+                <a href="mailto:atheef0913@gmail.com" class="email-link" id="support-email">atheef0913@gmail.com</a>
+                <button type="button" class="btn-copy" onclick="copySupportEmail(this)">Copy Email</button>
+            </div>
+
+            <p style="font-size:0.86rem;">
+                <strong style="color:var(--text-primary);">Tip for faster help:</strong> Include your PayPal <strong>Order ID</strong> and full name if you are asking about tracking or a replacement.
+            </p>
+        </section>
+
+        <!-- Quick Support Message Builder -->
+        <section class="panel">
+            <h2>Send a Support Message</h2>
+            <form onsubmit="sendMailtoMessage(event)">
+                <div class="form-group">
+                    <label for="sender-name">Your Name *</label>
+                    <input type="text" id="sender-name" placeholder="Alex Rivera" required>
+                </div>
+                <div class="form-group">
+                    <label for="order-id">Order ID (Optional)</label>
+                    <input type="text" id="order-id" placeholder="e.g. 5O190127TN364715T">
+                </div>
+                <div class="form-group">
+                    <label for="topic">Topic *</label>
+                    <select id="topic">
+                        <option value="Order & Tracking Inquiry">Order &amp; Tracking Inquiry</option>
+                        <option value="Product Sizing & Colors">Product Sizing &amp; Colors</option>
+                        <option value="Damaged / Replacement Request">Damaged / Replacement Request</option>
+                        <option value="General Question">General Question</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" rows="4" placeholder="How can we help with your WeShop order?" required></textarea>
+                </div>
+                <button type="submit" class="btn-send">Open Email &amp; Send →</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="shipping-payment.html">Payment &amp; Shipping</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <p style="margin-top:8px;">© 2026 WeShop. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function copySupportEmail(btn) {
+            const email = "atheef0913@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                const orig = btn.textContent;
+                btn.textContent = "Copied!";
+                setTimeout(() => { btn.textContent = orig; }, 1800);
+            });
+        }
+
+        function sendMailtoMessage(e) {
+            e.preventDefault();
+            const name = document.getElementById("sender-name").value.trim();
+            const orderId = document.getElementById("order-id").value.trim();
+            const topic = document.getElementById("topic").value;
+            const msg = document.getElementById("message").value.trim();
+
+            const subject = encodeURIComponent(`[WeShop] ${topic}${orderId ? ` - Order #${orderId}` : ""}`);
+            const body = encodeURIComponent(
+                `Name: ${name}\n` +
+                (orderId ? `Order ID: ${orderId}\n` : "") +
+                `Topic: ${topic}\n\n` +
+                `${msg}`
+            );
+
+            window.location.href = `mailto:atheef0913@gmail.com?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
